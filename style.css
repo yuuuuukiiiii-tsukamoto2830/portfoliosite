@@ -1,0 +1,512 @@
+/* Yuki Tsukamoto Portfolio
+   Figmaデザイン（ベージュ地 / 青 #0f25c4 / ピンクの星 / オレンジ #fb513a）を再現 */
+
+:root {
+  --bg: #ece5db;
+  --blue: #0f25c4;
+  --orange: #fb513a;
+  --pink: #f99aad;
+  --white: #fafafa;
+  --font-display: "Climate Crisis", "Noto Sans JP", sans-serif;
+  --font-en: "Inter", sans-serif;
+  --font-ja: "Noto Sans JP", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--blue);
+  font-family: var(--font-ja);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- ヘッダー ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--bg);
+}
+
+.logo {
+  position: relative;
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.logo-star {
+  position: absolute;
+  top: -6px;
+  right: -26px;
+  width: 24px;
+  height: 24px;
+}
+
+.menu {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-en);
+  font-weight: 900;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.menu a:hover {
+  color: var(--orange);
+}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 24px;
+  overflow: hidden;
+}
+
+.hero-label {
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 36px;
+  white-space: nowrap;
+}
+
+.hero-headphones {
+  width: 100px;
+  height: 100px;
+  margin-top: 8px;
+}
+
+.hero-circle {
+  position: relative;
+  width: min(760px, 92vw);
+  aspect-ratio: 1 / 1;
+  margin-top: 40px;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 11%;
+  width: 78%;
+  height: 78%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.hero-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: ring-rotate 40s linear infinite;
+}
+
+.hero-ring-text {
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 128px;
+  fill: var(--blue);
+}
+
+@keyframes ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ring,
+  .contact-ring-text {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- セクション見出し ---------- */
+.section-heading {
+  position: relative;
+  display: inline-block;
+}
+
+.section-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 72px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.section-star {
+  position: absolute;
+  top: -58px;
+  right: -120px;
+  width: 220px;
+  height: 220px;
+  pointer-events: none;
+}
+
+/* ---------- WORKS ---------- */
+.works {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 24px;
+  overflow: hidden;
+}
+
+.view-all {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 24px;
+  color: var(--bg);
+  white-space: nowrap;
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: min(1198px, 100%);
+  margin-top: 48px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-image {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #d9d9d9;
+  aspect-ratio: 378 / 372;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.04);
+}
+
+.project-category {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--orange);
+}
+
+.project-title {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.project-role {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* ---------- ABOUT ---------- */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 120px;
+  padding: 120px 24px;
+  overflow: hidden;
+}
+
+.about-content {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+  justify-content: center;
+  width: min(1224px, 100%);
+}
+
+.profile-image {
+  flex-shrink: 0;
+  width: 480px;
+  max-width: 100%;
+  height: 600px;
+  border: 6px dashed var(--orange);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-top: 120px;
+  width: min(664px, 100%);
+}
+
+.biography {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.profile-name {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-name-en {
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 28px;
+}
+
+.profile-name-ja {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.profile-text {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 80px;
+}
+
+.social-links {
+  display: flex;
+  gap: 8px;
+}
+
+.social-links a {
+  transition: transform 0.25s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-4px) rotate(-4deg);
+}
+
+/* ---------- フッター ---------- */
+.footer {
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  padding: 80px 24px 32px;
+  white-space: nowrap;
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-variation-settings: "YEAR" 1979;
+  font-size: 30px;
+  color: var(--white);
+}
+
+.copyright {
+  font-family: var(--font-en);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+/* ---------- Contactバッジ ---------- */
+.contact-badge {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  width: 100px;
+  height: 100px;
+}
+
+.contact-badge svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-ring-text {
+  transform-origin: 50px 50px;
+  animation: ring-rotate 18s linear infinite;
+}
+
+.contact-badge-center {
+  fill: var(--pink);
+}
+
+.contact-ring-text {
+  font-family: var(--font-en);
+  font-weight: 900;
+  font-size: 12.5px;
+  letter-spacing: 2.5px;
+  fill: var(--blue);
+}
+
+.contact-mail rect {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+}
+
+.contact-mail path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.8;
+}
+
+/* ---------- スクロール表示アニメーション ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 1024px) {
+  .project-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .profile-info {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .logo {
+    font-size: 12px;
+  }
+
+  .logo-star {
+    width: 18px;
+    height: 18px;
+    right: -20px;
+  }
+
+  .menu {
+    gap: 14px;
+    font-size: 13px;
+    margin-left: 28px;
+  }
+
+  .hero {
+    padding: 64px 16px;
+  }
+
+  .hero-label {
+    font-size: 26px;
+  }
+
+  .hero-headphones {
+    width: 72px;
+    height: 72px;
+  }
+
+  .section-title {
+    font-size: 44px;
+  }
+
+  .section-star {
+    top: -36px;
+    right: -72px;
+    width: 132px;
+    height: 132px;
+  }
+
+  .works,
+  .about {
+    padding: 72px 16px;
+  }
+
+  .about {
+    gap: 72px;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-image {
+    width: min(360px, 88vw);
+    height: auto;
+    aspect-ratio: 480 / 600;
+  }
+
+  .profile-text {
+    line-height: 2.4;
+  }
+
+  .social-links img {
+    width: 72px;
+    height: 72px;
+  }
+
+  .footer {
+    gap: 48px;
+    padding-top: 56px;
+  }
+
+  .footer-name {
+    font-size: 22px;
+  }
+
+  .contact-badge {
+    width: 76px;
+    height: 76px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
